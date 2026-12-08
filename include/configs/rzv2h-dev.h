@@ -83,10 +83,10 @@
 			"setenv bootargs \"console=${console} snapd_recovery_mode=${snapd_recovery_mode} ${snapd_standard_params} " UC_EXTRA_BOOTARGS "rw rootwait earlycon\";" \
 			"setenv kernel_bootpart ${mmc_boot_part};" \
 			"load ${devtype} ${mmcdev}:${kernel_bootpart} ${fitloadaddr} ${core_state};" \
+			/* boot.sel may have a 5-byte (snapd) or 4-byte (U-Boot) header: try both */ \
+			/* Temporary workaround for disabled SYS_REDUNDAND_ENVIRONMENT */ \
 			"env import ${fitloadaddr} ${filesize} ${kernel_vars};" \
-			"if test -n \"${snap_kernel}\"; then " \
-				"env import -c ${fitloadaddr} ${filesize} ${kernel_vars};" \
-			"fi;" \
+			"env import -c ${fitloadaddr} ${filesize} ${kernel_vars};" \
 			"setenv kernel_name ${snap_kernel};" \
 			"if test -n \"${kernel_status}\"; then " \
 				"if test \"${kernel_status}\" = \"try\"; then " \
