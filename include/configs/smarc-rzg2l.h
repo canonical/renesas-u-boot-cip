@@ -77,9 +77,10 @@
 			"setenv kernel_prefix \"/systems/${snapd_recovery_system}/kernel/\";" \
 		"fi;" \
 		"setenv platform_part 1;" \
+		"load ${devtype} ${mmcdev}:${platform_part} ${fdt_addr_r} ${fdtfile};" \
 		"setenv fit_config r9a07g044l2-smarc.dtb;" \
 		"run loadfiles; " \
-		"bootm ${fitloadaddr}#${fit_config}\0"
+		"bootm ${fitloadaddr}#${fit_config} ${fitloadaddr}#${fit_config} ${fdt_addr_r}\0"
 
 #define UBUNTU_ENV_LOAD_FIT_BOOT_FILES \
 	"loadfiles=load ${devtype} ${mmcdev}:${kernel_bootpart} ${fitloadaddr} ${kernel_prefix}/${kernel_filename}\0"
